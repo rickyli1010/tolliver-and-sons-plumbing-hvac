@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import business from '../data/business.json';
+import site from '../data/site.json';
+---
+
+<div class="topbar">
+  <div class="container topbar__in">
+    <p class="topbar__urgent">
+      <span class="topbar__dot" aria-hidden="true"></span>
+      Burst pipe or no heat? We answer around the clock.
+      <a href={`tel:${business.tel}`}>Call now</a>
+    </p>
+    <p class="topbar__sample">Sample site, not a real business. <a href={site.portfolio}>Built by Ricky Li</a></p>
+  </div>
+</div>
+<header class="header">
+  <div class="container header__in">
+    <a class="header__home" href="/" aria-label={`${business.name}, home`}><Logo /></a>
+    <nav class="header__nav" aria-label="Main">
+      <a href="/#services">Services</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#plan">Tune-up plan</a>
+      <a href="/#area">Service area</a>
+    </nav>
+    <div class="header__actions">
+      <a class="btn btn--orange" href={`tel:${business.tel}`}><Icon name="phone" size={18} />{business.phone}</a>
+      <a class="btn btn--navy header__book" href="#book"><Icon name="calendar" size={18} />Book now</a>
+    </div>
+  </div>
+</header>

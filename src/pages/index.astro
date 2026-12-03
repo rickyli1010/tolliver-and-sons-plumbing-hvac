@@ -1,0 +1,200 @@
+---
+import Page from '../layouts/Page.astro';
+import Book from '../components/Book.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import business from '../data/business.json';
+import hours from '../data/hours.json';
+import problems from '../data/problems.json';
+import services from '../data/services.json';
+import { daysLabel, hoursLabel, rowFor } from '../lib/hours.js';
+import { checkProblems, checkServices } from '../lib/services.js';
+
+checkServices(services);
+checkProblems(problems, services);
+
+const bySlug = Object.fromEntries(services.map((service) => [service.slug, service]));
+
+// Monday first, the way a week reads on a fridge calendar.
+const week = [1, 2, 3, 4, 5, 6, 0].map((day) => ({ day, name: daysLabel([day]).slice(0, 3), hours: hoursLabel(rowFor(hours, day)) }));
+
+const prices = [
+  { label: 'Diagnostic visit', price: business.diagnosticFee, note: 'Counted toward the repair if you go ahead.' },
+  { label: 'Furnace or AC tune-up', price: '$109', note: 'Cleaning, safety check and a written report.' },
+  { label: 'Drain cleared', price: 'from $145', note: 'Sinks, tubs and showers, with a camera if needed.' },
+  { label: 'New 50-gallon water heater', price: 'from $1,650', note: 'Installed, permitted and the old tank hauled away.' }
+];
+
+const promises = [
+  { icon: 'dollar', title: 'Prices before work', text: 'You see the price in writing and say yes before we start. No overtime charge at night.' },
+  { icon: 'clock', title: 'Two-hour windows', text: 'Pick a window that suits you. We text when the truck is on its way.' },
+  { icon: 'users', title: 'The same family', text: 'A father and his sons answer the phone and come back if it ever leaks again.' }
+];
+---
+
+<Page title={`${business.name}, plumbing, heating and air in Kansas City`} description="A sample website for an invented plumbing, heating and air company in Kansas City.">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="kicker">Plumbing, heating and air in Kansas City</p>
+        <h1 id="hero-title">One call fixes <span>the pipes and the furnace</span></h1>
+        <p class="hero__lead">Repairs, replacements and tune-ups for Kansas City homes, from a family that answers its own phone.</p>
+        <div class="hero__actions">
+          <a class="btn btn--orange btn--lg" href={`tel:${business.tel}`}><Icon name="phone" size={20} />{business.phone}</a>
+          <a class="btn btn--navy btn--lg" href="#book"><Icon name="calendar" size={20} />Book a visit</a>
+        </div>
+        <ul class="chips">
+          <li><Icon name="clock" size={16} />24/7 emergency line</li>
+          <li><Icon name="dollar" size={16} />Written prices first</li>
+          <li><Icon name="truck" size={16} />2-hour arrival windows</li>
+        </ul>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__frame">
+          <Photo class="hero__photo" name={bySlug.plumbing.photo.name} alt={bySlug.plumbing.photo.alt} slotName="hero" slotAlt={bySlug.plumbing.photo.slotAlt} position="58% 45%" sizes="(min-width: 60rem) 45vw, 100vw" priority />
+        </div>
+        <div class="badge badge--next" data-next>
+          <Icon name="calendar" size={20} />
+          <span><small>Next opening</small><b data-next-label>Call to book</b></span>
+        </div>
+        <div class="badge badge--family">
+          <Icon name="users" size={20} />
+          <span><small>Family run</small><b>Father and sons</b></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="situation">
+        <div class="situation__head">
+          <span class="situation__icon"><Icon name="alert" size={20} /></span>
+          <div>
+            <h2 class="situation__title">What’s going on at home?</h2>
+            <p>Pick one and we’ll show you how we fix it.</p>
+          </div>
+        </div>
+        <ul class="situation__tiles">
+          {problems.map((row) => (
+            <li>
+              <a href={row.book ? '#book' : `/services/${row.service}/`}>
+                <Icon name={row.icon} size={22} />
+                <span>{row.problem}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section__head">
+        <p class="kicker">Our services</p>
+        <h2 id="services-title">Everything that runs on water or air</h2>
+      </div>
+      <ul class="cards">
+        {services.map((service) => (
+          <li class="card">
+            <span class="card__icon"><Icon name={service.icon} size={26} /></span>
+            <h3>{service.name}</h3>
+            <p>{service.summary}</p>
+            <p class="card__from">From <b>{service.startingAt}</b></p>
+            <a class="card__link" href={`/services/${service.slug}/`}>{service.name} services<Icon name="arrow" size={18} /></a>
+          </li>
+        ))}
+        <li class="card card--navy">
+          <span class="card__icon"><Icon name="phone" size={26} /></span>
+          <h3>Not sure what it is?</h3>
+          <p>Describe it on the phone and we’ll tell you what it likely is before we come.</p>
+          <a class="btn btn--orange" href={`tel:${business.tel}`}><Icon name="phone" size={18} />{business.phone}</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--sky" id="pricing" aria-labelledby="pricing-title">
+    <div class="container pricing">
+      <div class="pricing__text">
+        <p class="kicker">Upfront pricing</p>
+        <h2 id="pricing-title">What does it cost?</h2>
+        <p class="lead">These are our starting prices. After a look, you get the exact price in writing, and nothing starts until you say yes.</p>
+        <div class="pricing__actions">
+          <a class="btn btn--navy" href="#book"><Icon name="calendar" size={18} />Book a visit</a>
+          <a class="btn btn--outline" href="/#services">See every service</a>
+        </div>
+      </div>
+      <div class="pricing__cards">
+        {prices.map((row) => (
+          <div class="price">
+            <p class="price__label">{row.label}</p>
+            <p class="price__value">{row.price}</p>
+            <p class="price__note">{row.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="why-title">
+    <div class="container why">
+      <div class="why__photo-wrap">
+        <Photo class="why__photo" name={bySlug.cooling.photo.name} alt={bySlug.cooling.photo.alt} slotName="why" slotAlt={bySlug.cooling.photo.slotAlt} position={bySlug.cooling.photo.position} sizes="(min-width: 60rem) 40vw, 100vw" />
+      </div>
+      <div class="why__text">
+        <p class="kicker">Why Tolliver & Sons</p>
+        <h2 id="why-title">Plain answers, on time, from people you’ll see again</h2>
+        <ul class="promises">
+          {promises.map((item) => (
+            <li>
+              <span class="promises__icon"><Icon name={item.icon} size={22} /></span>
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="plan" aria-labelledby="plan-title">
+    <div class="container">
+      <div class="plan">
+        <div class="plan__offer">
+          <p class="kicker kicker--light">Maintenance membership</p>
+          <h2 id="plan-title">The tune-up plan</h2>
+          <p class="plan__price"><b>{business.plan.price}</b><span>{business.plan.per}</span></p>
+          <a class="btn btn--orange" href="#book"><Icon name="plus" size={18} />Add it to a visit</a>
+        </div>
+        <ul class="plan__list">
+          {business.plan.includes.map((item) => <li><Icon name="check" size={20} />{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sky" id="area" aria-labelledby="area-title">
+    <div class="container area">
+      <div>
+        <p class="kicker">Service area</p>
+        <h2 id="area-title">Across the Kansas City metro</h2>
+        <ul class="places">
+          {business.area.map((place) => <li><Icon name="pin" size={16} />{place}</li>)}
+        </ul>
+      </div>
+      <div class="hours">
+        <h3><Icon name="clock" size={22} />Office hours</h3>
+        <ol class="hours__list">
+          {week.map((row) => (
+            <li data-weekday={row.day}><span>{row.name}</span><span>{row.hours}</span></li>
+          ))}
+        </ol>
+        <p class="hours__emergency"><Icon name="phone" size={18} />Emergency line answered any hour</p>
+      </div>
+    </div>
+  </section>
+
+  <Book />
+</Page>

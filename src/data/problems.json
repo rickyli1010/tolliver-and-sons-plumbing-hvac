@@ -1,0 +1,8 @@
+[
+  { "problem": "No hot water", "icon": "droplet", "service": "water-heaters" },
+  { "problem": "No heat", "icon": "flame", "service": "heating" },
+  { "problem": "AC not cooling", "icon": "snowflake", "service": "cooling" },
+  { "problem": "Leak or burst pipe", "icon": "alert", "service": "plumbing" },
+  { "problem": "Clogged drain", "icon": "waves", "service": "drains" },
+  { "problem": "Something else", "icon": "help", "service": "plumbing", "book": true }
+]

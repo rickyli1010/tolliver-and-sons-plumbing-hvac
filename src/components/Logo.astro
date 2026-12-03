@@ -1,0 +1,18 @@
+---
+import business from '../data/business.json';
+
+// A house with a drop of water in it: plumbing and comfort in one mark.
+const { light = false } = Astro.props;
+---
+
+<span class:list={['logo', { 'logo--light': light }]}>
+  <svg class="logo__mark" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+    <rect width="44" height="44" rx="11" class="logo__tile" />
+    <path d="M10 21.5 22 11l12 10.5V33a1.5 1.5 0 0 1-1.5 1.5h-21A1.5 1.5 0 0 1 10 33Z" class="logo__house" />
+    <path d="M22 18.5c-2.6 3.3-4.3 5.6-4.3 7.9a4.3 4.3 0 0 0 8.6 0c0-2.3-1.7-4.6-4.3-7.9Z" class="logo__drop" />
+  </svg>
+  <span class="logo__text">
+    <span class="logo__name">{business.name}</span>
+    <span class="logo__line">{business.line}</span>
+  </span>
+</span>

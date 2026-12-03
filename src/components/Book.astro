@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import business from '../data/business.json';
+import services from '../data/services.json';
+
+// service: the slug to pick in the list.
+const { service } = Astro.props;
+---
+
+<section class="book" id="book" aria-labelledby="book-title">
+  <div class="container book__grid">
+    <div class="book__text">
+      <p class="kicker kicker--light">Book online</p>
+      <h2 id="book-title">Pick a time that works for you</h2>
+      <p class="lead">Tell us what’s wrong and choose an arrival window. We call back to confirm.</p>
+      <ul class="book__facts">
+        <li><Icon name="clock" size={20} />Two-hour arrival windows, with a text first</li>
+        <li><Icon name="dollar" size={20} />{business.diagnosticFee} visit, counted toward the repair</li>
+        <li><Icon name="phone" size={20} />Rather talk? <a href={`tel:${business.tel}`}>{business.phone}</a></li>
+      </ul>
+    </div>
+    <form class="form" data-book data-endpoint="" novalidate>
+      {/* Fields have no names, so nothing lands in the address bar if the script never runs. */}
+      <div class="field">
+        <label for="book-service">What needs work?</label>
+        <select id="book-service" required>
+          {services.map((item) => <option value={item.slug} selected={item.slug === service}>{item.name}</option>)}
+          <option value="unsure" selected={!service}>Not sure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="book-window">Arrival window</label>
+        <select id="book-window" required data-window-select>
+          <option value="">Call to pick a time</option>
+        </select>
+      </div>
+      <div class="field field--wide">
+        <label for="book-notes">What’s going on?</label>
+        <textarea id="book-notes" rows="3" maxlength="600"></textarea>
+      </div>
+      <div class="field">
+        <label for="book-name">Your name</label>
+        <input id="book-name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="book-phone">Phone</label>
+        <input id="book-phone" type="tel" autocomplete="tel" inputmode="tel" required />
+      </div>
+      <div class="form__foot">
+        <button class="btn btn--orange btn--lg" type="submit" disabled><Icon name="calendar" size={20} />Request this visit</button>
+        <p class="form__help" aria-live="polite">This is a sample site. The form is not connected, so nothing is sent.</p>
+      </div>
+    </form>
+  </div>
+</section>

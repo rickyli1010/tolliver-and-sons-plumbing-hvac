@@ -1,0 +1,139 @@
+---
+import Page from '../../layouts/Page.astro';
+import Book from '../../components/Book.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import business from '../../data/business.json';
+import services from '../../data/services.json';
+import { checkServices } from '../../lib/services.js';
+
+export function getStaticPaths() {
+  return checkServices(services).map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const others = services.filter((other) => other.slug !== service.slug);
+---
+
+<Page title={`${service.title} | ${business.name}`} description={`${service.lead} A sample site for an invented company.`}>
+  <section class="hero hero--service" aria-labelledby="svc-title">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="crumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/#services">Services</a><span aria-hidden="true">/</span>{service.name}</p>
+        <h1 id="svc-title">{service.title}</h1>
+        <p class="hero__lead">{service.lead}</p>
+        <div class="hero__actions">
+          <a class="btn btn--orange btn--lg" href={`tel:${business.tel}`}><Icon name="phone" size={20} />{business.phone}</a>
+          <a class="btn btn--navy btn--lg" href="#book"><Icon name="calendar" size={20} />Book a visit</a>
+        </div>
+        <ul class="chips">
+          <li><Icon name="clock" size={16} />24/7 emergency line</li>
+          <li><Icon name="dollar" size={16} />Written prices first</li>
+        </ul>
+      </div>
+      <div class="hero__visual">
+        {service.photo ? (
+          <div class="hero__frame">
+            <Photo class="hero__photo" name={service.photo.name} alt={service.photo.alt} slotName="hero" slotAlt={service.photo.slotAlt} position={service.photo.position} sizes="(min-width: 60rem) 45vw, 100vw" priority />
+          </div>
+        ) : (
+          <div class="summary">
+            <span class="summary__icon"><Icon name={service.icon} size={36} /></span>
+            <p class="summary__label">{service.name} starts at</p>
+            <p class="summary__price">{service.startingAt}</p>
+            <ul>
+              {service.work.map((item) => <li><Icon name="check" size={18} />{item.title}: {item.text.toLowerCase().replace(/\.$/, '')}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="signs-title">
+    <div class="container">
+      <div class="section__head">
+        <p class="kicker">Know the signs</p>
+        <h2 id="signs-title">When to call about {service.name.toLowerCase()}</h2>
+      </div>
+      <ul class="signs">
+        {service.signs.map((row) => (
+          <li>
+            <span class="signs__icon"><Icon name="alert" size={20} /></span>
+            <div><h3>{row.sign}</h3><p>Usually: {row.means.charAt(0).toLowerCase() + row.means.slice(1)}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {service.photo && (
+    <section class="section section--sky" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="kicker">What we do</p>
+          <h2 id="work-title">The work we take on</h2>
+        </div>
+        <ul class="cards cards--three">
+          {service.work.map((item) => (
+            <li class="card">
+              <span class="card__icon"><Icon name="wrench" size={24} /></span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="prices-title">
+    <div class="container split">
+      <div>
+        <p class="kicker">Upfront pricing</p>
+        <h2 id="prices-title">What it costs</h2>
+        <p class="lead">Starting prices. The exact price comes in writing before any work, and the {business.diagnosticFee} visit counts toward it.</p>
+      </div>
+      <table class="table">
+        <caption class="visually-hidden">{service.name} starting prices</caption>
+        <tbody>
+          {service.prices.map((row) => (
+            <tr><th scope="row">{row.item}</th><td>{row.price}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--sky" aria-labelledby="faq-title">
+    <div class="container split">
+      <div>
+        <p class="kicker">Good to know</p>
+        <h2 id="faq-title">Questions we hear</h2>
+      </div>
+      <div class="faq">
+        {service.faq.map((row, index) => (
+          <details open={index === 0}>
+            <summary>{row.q}<Icon name="plus" size={20} /></summary>
+            <p>{row.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Book service={service.slug} />
+
+  <section class="section section--tight" aria-labelledby="others-title">
+    <div class="container">
+      <div class="section__head">
+        <h2 id="others-title">Other services</h2>
+      </div>
+      <ul class="others">
+        {others.map((other) => (
+          <li><a href={`/services/${other.slug}/`}><span class="others__icon"><Icon name={other.icon} size={22} /></span><span>{other.name}</span><Icon name="arrow" size={18} /></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Page>

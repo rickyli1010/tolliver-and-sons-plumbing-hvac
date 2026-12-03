@@ -1,0 +1,42 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2rem;
+  --text-display: clamp(2.75rem, 4.6vw + 1rem, 5rem);
+  --text-section: clamp(2.125rem, 2.4vw + 1rem, 3.5rem);
+  --text-title: clamp(1.375rem, 0.6vw + 1.1rem, 1.75rem);
+  --text-lead: clamp(1.125rem, 0.3vw + 1rem, 1.3125rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms; --dur-short: 220ms;
+  --container: 1320px; --gutter: 48px; --gap-columns: 32px;
+  --section-gap: 112px; --section-gap-s: 88px;
+  --z-sticky: 200; --z-sticky-nav: 300; --z-toast: 500;
+
+  /* Navy for trust, copper orange for the actions. */
+  --color-navy: oklch(27% 0.075 258);
+  --color-navy-2: oklch(34% 0.09 258);
+  --color-navy-3: oklch(42% 0.1 258);
+  --color-orange: oklch(57% 0.175 41);
+  --color-orange-2: oklch(51% 0.165 39);
+  --color-orange-soft: oklch(95% 0.035 55);
+  --color-ink: oklch(21% 0.03 258);
+  --color-ink-2: oklch(38% 0.03 258);
+  --color-muted: oklch(50% 0.025 258);
+  --color-paper: oklch(99.6% 0.002 250);
+  --color-sky: oklch(97% 0.014 245);
+  --color-sky-2: oklch(93.5% 0.027 245);
+  --color-rule: oklch(90% 0.012 250);
+  --color-on-dark: oklch(98% 0.005 250);
+  --color-on-dark-2: oklch(82% 0.03 255);
+  --color-open: oklch(52% 0.13 150);
+  --color-open-soft: oklch(94% 0.05 150);
+  --color-error: oklch(52% 0.19 27);
+  --color-focus: oklch(57% 0.175 41);
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Barlow", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
+  --shadow-card: 0 1px 2px oklch(27% 0.075 258 / 0.06), 0 8px 24px oklch(27% 0.075 258 / 0.08);
+  --shadow-lift: 0 18px 48px oklch(27% 0.075 258 / 0.18);
+}

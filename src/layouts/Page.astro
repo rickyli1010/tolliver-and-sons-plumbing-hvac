@@ -1,0 +1,49 @@
+---
+import '../styles/style.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import business from '../data/business.json';
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {/* An invented business should not turn up in search results. */}
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#13284a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <style is:global>
+      /* Also in base.css; repeated here so the layout states it on its own. */
+      html, body { overflow-x: clip; }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <div class="callbar">
+      <a class="btn btn--orange" href={`tel:${business.tel}`}><Icon name="phone" size={18} />Call now</a>
+      <a class="btn btn--navy" href="#book"><Icon name="calendar" size={18} />Book online</a>
+    </div>
+    <script>
+      import '../scripts/site.js';
+    </script>
+    {/* Hallmark's slot helper: hallmarkSlots({ hero: 'my-photo.jpg' }) swaps a client's photo into a slot. */}
+    <script is:inline>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+  </body>
+</html>

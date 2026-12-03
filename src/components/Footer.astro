@@ -1,0 +1,54 @@
+---
+import Logo from './Logo.astro';
+import business from '../data/business.json';
+import hours from '../data/hours.json';
+import services from '../data/services.json';
+import site from '../data/site.json';
+import { daysLabel, hoursLabel } from '../lib/hours.js';
+
+const credits = [
+  { name: 'ocean yamaha', license: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:Plumber_at_work_2010_USA.jpg' },
+  { name: 'H Padleckas', license: 'CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Condenser_unit_for_central_air_conditioning.JPG' },
+  { name: 'Shixart1985', license: 'CC BY 2.0', href: 'https://commons.wikimedia.org/wiki/File:Plumber_with_pliers_fix_wires_of_water_heater_closeup.jpg' }
+];
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <Logo light />
+        <p>Family-run plumbing, heating and air for Kansas City homes.</p>
+        <p class="footer__phone"><a href={`tel:${business.tel}`}>{business.phone}</a></p>
+      </div>
+      <div>
+        <h2 class="footer__head">Services</h2>
+        <ul>
+          {services.map((service) => <li><a href={`/services/${service.slug}/`}>{service.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer__head">Visit the shop</h2>
+        <p>{business.street}<br />{business.city}</p>
+      </div>
+      <div>
+        <h2 class="footer__head">Office hours</h2>
+        <ul>
+          {hours.week.map((row) => <li>{daysLabel(row.days)}: {hoursLabel(row)}</li>)}
+          <li>Emergency line: any hour</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>Sample site. {business.name}, its address, phone number and prices are invented. <a href={site.portfolio}>Built by Ricky Li</a>.</p>
+      <p>
+        Photographs from Wikimedia Commons:
+        {credits.map((credit, index) => (
+          <>
+            <a href={credit.href}>{credit.name}</a> ({credit.license}){index < credits.length - 1 ? ', ' : '.'}
+          </>
+        ))}
+      </p>
+    </div>
+  </div>
+</footer>

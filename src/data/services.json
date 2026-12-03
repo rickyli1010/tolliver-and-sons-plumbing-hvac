@@ -1,0 +1,394 @@
+[
+  {
+    "slug": "plumbing",
+    "name": "Plumbing",
+    "group": "plumbing",
+    "title": "Plumbing repair in Kansas City",
+    "lead": "Leaks, fixtures, valves and pipes, fixed and tested before we leave.",
+    "summary": "Leaks, faucets, toilets, valves and burst pipes.",
+    "icon": "wrench",
+    "startingAt": "$145",
+    "photo": {
+      "name": "plumber",
+      "alt": "A plumber lighting the pipes under a bathroom sink while he takes the trap apart",
+      "slotAlt": "One of your plumbers at work under a sink, from the side",
+      "position": "62% 50%"
+    },
+    "signs": [
+      {
+        "sign": "A water bill higher than last month",
+        "means": "A hidden leak or a running toilet"
+      },
+      {
+        "sign": "Stains or soft spots on a ceiling",
+        "means": "A leaking line above it"
+      },
+      {
+        "sign": "Low pressure at one faucet",
+        "means": "A clogged aerator or failing valve"
+      },
+      {
+        "sign": "Banging pipes when a tap shuts off",
+        "means": "Water hammer, fixed with an arrestor"
+      }
+    ],
+    "work": [
+      {
+        "title": "Repair",
+        "text": "Leaks, drips, running toilets and stuck valves."
+      },
+      {
+        "title": "Replace",
+        "text": "Faucets, toilets, valves and old pipe."
+      },
+      {
+        "title": "Install",
+        "text": "Fixtures, filters and remodel lines."
+      }
+    ],
+    "prices": [
+      {
+        "item": "Toilet repair",
+        "price": "from $145"
+      },
+      {
+        "item": "Leak repair",
+        "price": "from $165"
+      },
+      {
+        "item": "Shut-off valve replaced",
+        "price": "from $195"
+      },
+      {
+        "item": "Faucet replaced",
+        "price": "from $225"
+      },
+      {
+        "item": "Burst pipe repair",
+        "price": "from $295"
+      }
+    ],
+    "faq": [
+      {
+        "q": "What should I do while I wait?",
+        "a": "Shut the main water valve and open a faucet downstairs."
+      },
+      {
+        "q": "Do you bring the parts?",
+        "a": "Common valves and faucets ride on the truck. Others arrive the same day."
+      },
+      {
+        "q": "Will you tell me the price first?",
+        "a": "Yes, in writing, before any work starts."
+      }
+    ]
+  },
+  {
+    "slug": "heating",
+    "name": "Heating",
+    "group": "air",
+    "title": "Furnace repair in Kansas City",
+    "lead": "Gas and electric furnaces, heat pumps and thermostats, back on before the night gets cold.",
+    "summary": "Furnaces, heat pumps and thermostats.",
+    "icon": "flame",
+    "startingAt": "$109",
+    "signs": [
+      {
+        "sign": "Cold air from the vents",
+        "means": "Igniter, flame sensor or gas valve"
+      },
+      {
+        "sign": "Starts and stops every few minutes",
+        "means": "A clogged filter or dirty sensor"
+      },
+      {
+        "sign": "A burning or electrical smell",
+        "means": "A motor or wiring fault; shut it off"
+      },
+      {
+        "sign": "Some rooms colder than others",
+        "means": "Duct leaks or a weak blower"
+      }
+    ],
+    "work": [
+      {
+        "title": "Repair",
+        "text": "Igniters, sensors, blowers and boards."
+      },
+      {
+        "title": "Replace",
+        "text": "A new furnace, old one hauled away."
+      },
+      {
+        "title": "Tune up",
+        "text": "Cleaning and a carbon monoxide test."
+      }
+    ],
+    "prices": [
+      {
+        "item": "Furnace tune-up",
+        "price": "$109"
+      },
+      {
+        "item": "Thermostat installed",
+        "price": "from $160"
+      },
+      {
+        "item": "Furnace repair",
+        "price": "from $175"
+      },
+      {
+        "item": "New gas furnace installed",
+        "price": "from $4,200"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is a smell from the furnace safe?",
+        "a": "Dust on the first cold day is normal. Gas or burning: shut it off."
+      },
+      {
+        "q": "How often should the filter change?",
+        "a": "Every one to three months, sooner with pets."
+      },
+      {
+        "q": "Repair or replace?",
+        "a": "You get both prices. Old furnaces usually go."
+      }
+    ]
+  },
+  {
+    "slug": "cooling",
+    "name": "Cooling",
+    "group": "air",
+    "title": "Air conditioning repair in Kansas City",
+    "lead": "Central air and heat pumps, cooling again before the afternoon heat.",
+    "summary": "Central air, heat pumps and refrigerant.",
+    "icon": "snowflake",
+    "startingAt": "$109",
+    "photo": {
+      "name": "condenser",
+      "alt": "The outdoor unit of a central air conditioner on a concrete pad beside a brick wall",
+      "slotAlt": "An outdoor AC unit at a house you serve, or a technician checking one",
+      "position": "50% 50%"
+    },
+    "signs": [
+      {
+        "sign": "Warm air from the vents",
+        "means": "Low refrigerant or a failed capacitor"
+      },
+      {
+        "sign": "The outdoor unit hums but the fan is still",
+        "means": "A capacitor or fan motor"
+      },
+      {
+        "sign": "Water around the indoor unit",
+        "means": "A blocked condensate drain"
+      },
+      {
+        "sign": "Ice on the copper lines outside",
+        "means": "Poor airflow or a leak"
+      }
+    ],
+    "work": [
+      {
+        "title": "Repair",
+        "text": "Capacitors, motors, drains and leaks."
+      },
+      {
+        "title": "Replace",
+        "text": "A new system matched to the furnace."
+      },
+      {
+        "title": "Tune up",
+        "text": "Coil cleaning and a refrigerant check."
+      }
+    ],
+    "prices": [
+      {
+        "item": "Air conditioner tune-up",
+        "price": "$109"
+      },
+      {
+        "item": "Air conditioner repair",
+        "price": "from $175"
+      },
+      {
+        "item": "Refrigerant leak found and recharged",
+        "price": "from $250"
+      },
+      {
+        "item": "New central air installed",
+        "price": "from $5,400"
+      }
+    ],
+    "faq": [
+      {
+        "q": "The AC froze. Keep it running?",
+        "a": "No. Run the fan only until the ice melts, then call."
+      },
+      {
+        "q": "How cold should the vents blow?",
+        "a": "About 15 to 20 degrees below the room."
+      },
+      {
+        "q": "Do you work on heat pumps?",
+        "a": "Yes, for heating and cooling."
+      }
+    ]
+  },
+  {
+    "slug": "water-heaters",
+    "name": "Water heaters",
+    "group": "plumbing",
+    "title": "Water heater repair in Kansas City",
+    "lead": "Tank and tankless, gas and electric, hot water again the same day in most cases.",
+    "summary": "Tank and tankless, repaired or replaced.",
+    "icon": "droplet",
+    "startingAt": "$129",
+    "photo": {
+      "name": "heater",
+      "alt": "A hand with red pliers working on the wiring under a wall-mounted electric water heater",
+      "slotAlt": "One of your technicians at a water heater, hands and the tank in frame",
+      "position": "50% 40%"
+    },
+    "signs": [
+      {
+        "sign": "No hot water, or not enough",
+        "means": "Pilot, gas valve, element or thermostat"
+      },
+      {
+        "sign": "Rusty or cloudy hot water",
+        "means": "Corrosion inside the tank"
+      },
+      {
+        "sign": "Popping or rumbling from the tank",
+        "means": "Sediment, cleared with a flush"
+      },
+      {
+        "sign": "Water around the base",
+        "means": "A relief valve or an old tank"
+      }
+    ],
+    "work": [
+      {
+        "title": "Repair",
+        "text": "Pilots, elements, thermostats and valves."
+      },
+      {
+        "title": "Replace",
+        "text": "A new tank, usually the same day."
+      },
+      {
+        "title": "Upgrade",
+        "text": "Tankless, with the gas and venting."
+      }
+    ],
+    "prices": [
+      {
+        "item": "Tank flush",
+        "price": "$129"
+      },
+      {
+        "item": "Water heater repair",
+        "price": "from $150"
+      },
+      {
+        "item": "New 50-gallon tank installed",
+        "price": "from $1,650"
+      },
+      {
+        "item": "Tankless water heater installed",
+        "price": "from $3,900"
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long does a tank last?",
+        "a": "Usually 8 to 12 years. A yearly flush helps."
+      },
+      {
+        "q": "Same-day replacement?",
+        "a": "Usually. Tankless units take a day or two to order."
+      },
+      {
+        "q": "Is tankless worth it?",
+        "a": "It never runs out but costs more. You get both prices."
+      }
+    ]
+  },
+  {
+    "slug": "drains",
+    "name": "Drains",
+    "group": "plumbing",
+    "title": "Drain cleaning in Kansas City",
+    "lead": "Sinks, tubs, floor drains and main sewer lines, cleared and checked with a camera.",
+    "summary": "Clogs, main lines and camera inspections.",
+    "icon": "waves",
+    "startingAt": "$145",
+    "signs": [
+      {
+        "sign": "A slow sink or tub",
+        "means": "Grease, soap or hair in the trap"
+      },
+      {
+        "sign": "Gurgling when a toilet flushes",
+        "means": "A blocked vent or deeper clog"
+      },
+      {
+        "sign": "Several drains backing up",
+        "means": "A blocked main sewer line"
+      },
+      {
+        "sign": "Sewer smell in the basement",
+        "means": "A dry trap or cracked line"
+      }
+    ],
+    "work": [
+      {
+        "title": "Clear",
+        "text": "Sinks, tubs, showers and floor drains."
+      },
+      {
+        "title": "Inspect",
+        "text": "A camera down the line, recording yours."
+      },
+      {
+        "title": "Repair",
+        "text": "Cracked or root-filled sewer lines."
+      }
+    ],
+    "prices": [
+      {
+        "item": "Sink or tub drain cleared",
+        "price": "from $145"
+      },
+      {
+        "item": "Camera inspection",
+        "price": "$199"
+      },
+      {
+        "item": "Main sewer line cleared",
+        "price": "from $295"
+      },
+      {
+        "item": "Sewer line repair",
+        "price": "quoted on site"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should I pour in a drain cleaner first?",
+        "a": "Please don’t. It rarely works and harms old pipes."
+      },
+      {
+        "q": "Why a camera inspection?",
+        "a": "It shows grease, roots or a break before you pay."
+      },
+      {
+        "q": "Can roots get into the line?",
+        "a": "Yes, through cracks in old clay pipe."
+      }
+    ]
+  }
+]

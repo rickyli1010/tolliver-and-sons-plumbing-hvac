@@ -1,0 +1,9 @@
+{
+  "week": [
+    { "days": [1, 2, 3, 4, 5], "open": "07:00", "close": "18:00" },
+    { "days": [6], "open": "08:00", "close": "14:00" },
+    { "days": [0] }
+  ],
+  "windowMinutes": 120,
+  "leadMinutes": 60
+}

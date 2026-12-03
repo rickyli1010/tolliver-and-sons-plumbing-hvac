@@ -1,0 +1,37 @@
+{
+  "name": "Tolliver & Sons",
+  "line": "Plumbing, heating and air",
+  "phone": "(816) 555-0142",
+  "tel": "+18165550142",
+  "street": "2208 Corwin Avenue",
+  "city": "Kansas City, MO 64108",
+  "timeZone": "America/Chicago",
+  "diagnosticFee": "$89",
+  "windowLength": "2 hours",
+  "plan": {
+    "name": "The tune-up plan",
+    "price": "$189",
+    "per": "a year",
+    "includes": [
+      "Fall furnace tune-up",
+      "Spring air conditioner tune-up",
+      "Yearly water heater flush",
+      "The first window of the day",
+      "10% off any repair"
+    ]
+  },
+  "area": [
+    "Midtown",
+    "Westport",
+    "Brookside",
+    "Waldo",
+    "Crossroads",
+    "River Market",
+    "North Kansas City",
+    "Gladstone",
+    "Independence",
+    "Raytown",
+    "Lee’s Summit",
+    "Overland Park"
+  ]
+}
