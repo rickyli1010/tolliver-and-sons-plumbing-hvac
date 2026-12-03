@@ -16,6 +16,7 @@
   --color-navy: oklch(27% 0.075 258);
   --color-navy-2: oklch(34% 0.09 258);
   --color-navy-3: oklch(42% 0.1 258);
+  --color-navy-deep: oklch(20% 0.06 258);
   --color-orange: oklch(57% 0.175 41);
   --color-orange-2: oklch(51% 0.165 39);
   --color-orange-soft: oklch(95% 0.035 55);
@@ -28,7 +29,8 @@
   --color-rule: oklch(90% 0.012 250);
   --color-on-dark: oklch(98% 0.005 250);
   --color-on-dark-2: oklch(82% 0.03 255);
-  --color-open: oklch(52% 0.13 150);
+  --color-on-dark-rule: oklch(100% 0 0 / 0.14);
+  --color-open: oklch(46% 0.12 150);
   --color-open-soft: oklch(94% 0.05 150);
   --color-error: oklch(52% 0.19 27);
   --color-focus: oklch(57% 0.175 41);
@@ -39,4 +41,8 @@
   --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px; --radius-pill: 999px;
   --shadow-card: 0 1px 2px oklch(27% 0.075 258 / 0.06), 0 8px 24px oklch(27% 0.075 258 / 0.08);
   --shadow-lift: 0 18px 48px oklch(27% 0.075 258 / 0.18);
+  --shadow-btn-orange: 0 8px 20px oklch(57% 0.175 41 / 0.28);
+  --shadow-btn-navy: 0 8px 20px oklch(27% 0.075 258 / 0.22);
+  --shadow-header: 0 2px 12px oklch(27% 0.075 258 / 0.05);
+  --shadow-callbar: 0 -6px 18px oklch(27% 0.075 258 / 0.1);
 }
