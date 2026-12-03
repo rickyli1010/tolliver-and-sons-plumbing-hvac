@@ -10,6 +10,8 @@ pages ask search engines not to index them.
 Needs Node 24, the version in `.nvmrc` (22.23.4 or later also works).
 
 ```bash
+git clone https://github.com/rickyli1010/tolliver-and-sons-plumbing-hvac.git
+cd tolliver-and-sons-plumbing-hvac
 nvm use
 npm ci
 npm run dev
@@ -33,7 +35,7 @@ npm run dev
 | Office hours and the length of an arrival window | `src/data/hours.json` |
 | The home page | `src/pages/index.astro` |
 | The service page template | `src/pages/services/[slug].astro` |
-| Header, footer, logo, icons and booking form | `src/components/` |
+| Header, footer, logo, icons, photos and booking form | `src/components/` |
 | Colors, fonts and spacing | `src/styles/tokens.css` |
 | Page styles | `src/styles/style.css` |
 | Photos | `src/assets/photos/` (each as `<name>-<width>.webp`) |
@@ -43,13 +45,15 @@ Each service in `services.json` becomes a page at `/services/<slug>/`. A bad or 
 slug, a missing field, or a problem that points at an unknown service stops the build with
 a message naming it.
 
-The next opening, the form’s arrival windows and the open or closed tag are worked out in the browser on Kansas City
-time (`src/lib/hours.js`), so they stay right whatever the visitor's time zone. Without
-JavaScript the page still works: the badge says to call, and the form stays disabled.
+The next opening, the form’s arrival windows and the open or closed tag are worked out
+in the browser on Kansas City time (`src/lib/hours.js`), so they stay right whatever the
+visitor’s time zone. Without JavaScript the page still works: the badge says to call,
+and the form stays disabled.
 
 ## Hosting
 
-Cloudflare Workers serves the built site as static files. Use these settings when
+Cloudflare Workers serves the built site as static files, from a Worker named
+`tolliver-and-sons-plumbing-hvac` (set in `wrangler.jsonc`). Use these settings when
 connecting the repository in Cloudflare:
 
 | Setting | Value |
